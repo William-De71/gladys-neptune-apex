@@ -1,0 +1,486 @@
+{
+  "devices": {
+    "ext:test-integration:apex:ac5-4f21a": {
+      "external_id": "ext:test-integration:apex:ac5-4f21a",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_SERIAL"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:feed",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["off", "A", "B", "C", "D"]
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-base_Temp",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -20,
+          "max": 120,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-base_pH",
+          "category": "ph-sensor",
+          "type": "decimal",
+          "unit": "ph",
+          "min": 0,
+          "max": 14,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-base_Cond",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-base_ORP",
+          "category": "orp-sensor",
+          "type": "decimal",
+          "unit": "millivolt",
+          "min": -1000,
+          "max": 2000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-base_I1",
+          "category": "opening-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-base_I2",
+          "category": "opening-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-3_0",
+          "category": "energy-sensor",
+          "type": "current",
+          "unit": "ampere",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-3_1W",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 20000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-5_0",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 50,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-5_1",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 5000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:apex:ac5-4f21a:input-5_2",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 5000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "ext:test-integration:output:ac5-4f21a.3_1": {
+      "external_id": "ext:test-integration:output:ac5-4f21a.3_1",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_OUTPUT_DID", "APEX_OUTPUT_NAME"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_1:power",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_1:mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["auto", "on", "off"]
+        }
+      ]
+    },
+    "ext:test-integration:output:ac5-4f21a.3_2": {
+      "external_id": "ext:test-integration:output:ac5-4f21a.3_2",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_OUTPUT_DID", "APEX_OUTPUT_NAME"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_2:power",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_2:mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["auto", "on", "off"]
+        }
+      ]
+    },
+    "ext:test-integration:output:ac5-4f21a.3_3": {
+      "external_id": "ext:test-integration:output:ac5-4f21a.3_3",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_OUTPUT_DID", "APEX_OUTPUT_NAME"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_3:power",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_3:mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["auto", "on", "off"]
+        }
+      ]
+    },
+    "ext:test-integration:output:ac5-4f21a.3_4": {
+      "external_id": "ext:test-integration:output:ac5-4f21a.3_4",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_OUTPUT_DID", "APEX_OUTPUT_NAME"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_4:power",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.3_4:mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["auto", "on", "off"]
+        }
+      ]
+    },
+    "ext:test-integration:output:ac5-4f21a.base_Var1": {
+      "external_id": "ext:test-integration:output:ac5-4f21a.base_Var1",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_OUTPUT_DID", "APEX_OUTPUT_NAME"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.base_Var1:power",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.base_Var1:mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["auto", "on", "off"]
+        }
+      ]
+    },
+    "ext:test-integration:output:ac5-4f21a.base_Alarm": {
+      "external_id": "ext:test-integration:output:ac5-4f21a.base_Alarm",
+      "should_poll": false,
+      "params": ["APEX_ADDRESS", "APEX_OUTPUT_DID", "APEX_OUTPUT_NAME"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.base_Alarm:power",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:output:ac5-4f21a.base_Alarm:mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["auto", "on", "off"]
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "address",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "type": "secret"
+      },
+      {
+        "key": "control_section",
+        "type": "section"
+      },
+      {
+        "key": "allow_control",
+        "type": "boolean"
+      },
+      {
+        "key": "refresh_seconds",
+        "type": "number"
+      },
+      {
+        "key": "temperature_unit",
+        "type": "select"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "temperature_unit": ["auto", "celsius", "fahrenheit"],
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "aquarium",
+        "settings": ["feed_cycle"]
+      },
+      {
+        "key": "outputs",
+        "settings": ["filter"]
+      }
+    ],
+    "widget_actions": ["feed", "cancel_feed"],
+    "scene_triggers": [
+      {
+        "key": "feed_changed",
+        "fields": [
+          {
+            "key": "event",
+            "options": ["started", "ended"]
+          },
+          {
+            "key": "cycle",
+            "options": ["A", "B", "C", "D"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "event",
+            "type": "string"
+          },
+          {
+            "key": "cycle",
+            "type": "string"
+          },
+          {
+            "key": "apex",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "alarm_changed",
+        "fields": [
+          {
+            "key": "state",
+            "options": ["on", "off"]
+          },
+          {
+            "key": "output",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "output",
+            "type": "string"
+          },
+          {
+            "key": "apex",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "power_restored",
+        "fields": [],
+        "variables": [
+          {
+            "key": "failed_at",
+            "type": "string"
+          },
+          {
+            "key": "restored_at",
+            "type": "string"
+          },
+          {
+            "key": "outage_minutes",
+            "type": "number"
+          },
+          {
+            "key": "apex",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          },
+          {
+            "key": "apex",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "start_feed",
+        "fields": [
+          {
+            "key": "cycle",
+            "options": ["A", "B", "C", "D"]
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "cancel_feed",
+        "fields": [],
+        "outputs": []
+      },
+      {
+        "key": "set_output_mode",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "mode",
+            "options": ["auto", "on", "off"]
+          }
+        ],
+        "outputs": []
+      }
+    ]
+  }
+}

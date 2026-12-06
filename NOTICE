@@ -1,0 +1,17 @@
+Gladys Neptune Apex integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the Neptune Apex aquarium controller of the user's own network.
+Neptune Systems and Apex are trademarks of their owner; this integration is
+not affiliated with nor endorsed by Neptune Systems.
+
+Protocol knowledge
+------------------
+The pages of the Apex web server (/cgi-bin/status.json, /cgi-bin/status.cgi,
+/rest/login, /rest/status, /rest/config) and their payloads were learned from
+the behavior of the Apex web interface, as described by the open source
+clients itchannel/apex-ha (GPL-3.0), roblandry/apex-fusion-home-assistant
+(Apache-2.0) and denov/home-assistant-apex-neptune (AGPL-3.0). Only facts about
+the protocol were taken; no code was copied from anywhere.

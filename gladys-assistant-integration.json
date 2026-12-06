@@ -1,0 +1,1001 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Neptune Apex",
+  "description": {
+    "en": "Neptune Apex aquarium controller: probes, outlets, feeding and alarms, locally.",
+    "fr": "Contrôleur d’aquarium Neptune Apex : sondes, prises, nourrissage et alarmes, en local.",
+    "de": "Aquariencomputer Neptune Apex: Sonden, Steckdosen, Fütterung und Alarme, lokal.",
+    "es": "Controlador de acuario Neptune Apex: sondas, tomas, alimentación y alarmas, en local."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-neptune-apex:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["appliances", "environment"],
+  "keywords": [
+    "Neptune Systems",
+    "Apex",
+    "aquarium",
+    "reef",
+    "récifal",
+    "Trident",
+    "EB832",
+    "Aquarium-Computer",
+    "acuario",
+    "aquariophilie"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-neptune-apex/main/cover.jpg",
+  "transports": ["local"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Neptune Apex",
+        "fr": "Neptune Apex",
+        "de": "Neptune Apex",
+        "es": "Neptune Apex"
+      },
+      "description": {
+        "en": "Gladys reads your Apex on your local network, like its own web page: probes (temperature, pH, salinity, ORP, Trident), outputs and feed cycles. Nothing goes through Apex Fusion or the Internet. Give the Apex a fixed IP address in your router.",
+        "fr": "Gladys lit votre Apex sur votre réseau local, comme sa propre page web : sondes (température, pH, salinité, ORP, Trident), sorties et cycles de nourrissage. Rien ne passe par Apex Fusion ni par Internet. Donnez à l’Apex une adresse IP fixe dans votre box.",
+        "de": "Gladys liest deinen Apex im lokalen Netzwerk, wie seine eigene Webseite: Sonden (Temperatur, pH, Salinität, ORP, Trident), Ausgänge und Fütterungen. Nichts läuft über Apex Fusion oder das Internet. Gib dem Apex in deinem Router eine feste IP-Adresse.",
+        "es": "Gladys lee su Apex en su red local, como su propia página web: sondas (temperatura, pH, salinidad, ORP, Trident), salidas y ciclos de alimentación. Nada pasa por Apex Fusion ni por Internet. Asigne al Apex una dirección IP fija en su router."
+      },
+      "links": [
+        {
+          "url": "https://www.neptunesys.com/",
+          "label": {
+            "en": "Neptune Systems",
+            "fr": "Neptune Systems",
+            "de": "Neptune Systems",
+            "es": "Neptune Systems"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-neptune-apex/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "address",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Apex address",
+        "fr": "Adresse de l’Apex",
+        "de": "Adresse des Apex",
+        "es": "Dirección del Apex"
+      },
+      "description": {
+        "en": "IP address or name of the Apex, as in your browser (add :port if you changed its web port).",
+        "fr": "Adresse IP ou nom de l’Apex, comme dans votre navigateur (ajoutez :port si vous avez changé son port web).",
+        "de": "IP-Adresse oder Name des Apex, wie im Browser (füge :Port hinzu, falls du seinen Webport geändert hast).",
+        "es": "Dirección IP o nombre del Apex, como en su navegador (añada :puerto si cambió su puerto web)."
+      },
+      "placeholder": {
+        "en": "192.168.1.30",
+        "fr": "192.168.1.30",
+        "de": "192.168.1.30",
+        "es": "192.168.1.30"
+      }
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "required": false,
+      "default": "admin",
+      "label": {
+        "en": "User name",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "description": {
+        "en": "The login of the Apex web page (admin by default).",
+        "fr": "L’identifiant de la page web de l’Apex (admin par défaut).",
+        "de": "Der Login der Apex-Webseite (standardmäßig admin).",
+        "es": "El usuario de la página web del Apex (admin por defecto)."
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Needed for the commands and to read the temperature unit; most Apex serve their readings without it (1234 by default).",
+        "fr": "Nécessaire pour les commandes et pour lire l’unité de température ; la plupart des Apex donnent leurs mesures sans lui (1234 par défaut).",
+        "de": "Nötig für Befehle und um die Temperatureinheit zu lesen; die meisten Apex liefern ihre Messwerte auch ohne (standardmäßig 1234).",
+        "es": "Necesaria para las órdenes y para leer la unidad de temperatura; la mayoría de los Apex dan sus medidas sin ella (1234 por defecto)."
+      }
+    },
+    {
+      "key": "control_section",
+      "type": "section",
+      "label": {
+        "en": "Commands",
+        "fr": "Commandes",
+        "de": "Befehle",
+        "es": "Órdenes"
+      },
+      "description": {
+        "en": "An Apex keeps living things alive: Gladys only reads it until you allow commands. Then outputs (outlets, pumps, lights) and feed cycles can be changed from devices, scenes and widgets. An output forced on or off by hand stays so until set back to Auto.",
+        "fr": "Un Apex maintient des êtres vivants en vie : Gladys se contente de le lire tant que vous n’autorisez pas les commandes. Ensuite, les sorties (prises, pompes, éclairages) et les cycles de nourrissage se pilotent depuis les appareils, les scènes et les widgets. Une sortie forcée allumée ou éteinte le reste jusqu’à son retour en Auto.",
+        "de": "Ein Apex hält Lebewesen am Leben: Gladys liest ihn nur, bis du Befehle erlaubst. Dann lassen sich Ausgänge (Steckdosen, Pumpen, Licht) und Fütterungen über Geräte, Szenen und Widgets steuern. Ein von Hand erzwungener Ausgang bleibt so, bis er wieder auf Auto steht.",
+        "es": "Un Apex mantiene seres vivos: Gladys solo lo lee mientras no permita las órdenes. Después, las salidas (tomas, bombas, luces) y los ciclos de alimentación se controlan desde los dispositivos, las escenas y los widgets. Una salida forzada encendida o apagada sigue así hasta volver a Auto."
+      }
+    },
+    {
+      "key": "allow_control",
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Allow commands",
+        "fr": "Autoriser les commandes",
+        "de": "Befehle erlauben",
+        "es": "Permitir órdenes"
+      },
+      "description": {
+        "en": "Outputs and feed cycles from Gladys (password needed).",
+        "fr": "Sorties et cycles de nourrissage depuis Gladys (mot de passe requis).",
+        "de": "Ausgänge und Fütterungen aus Gladys (Passwort nötig).",
+        "es": "Salidas y ciclos de alimentación desde Gladys (contraseña necesaria)."
+      }
+    },
+    {
+      "key": "refresh_seconds",
+      "type": "number",
+      "default": 30,
+      "min": 15,
+      "max": 300,
+      "label": {
+        "en": "Reading interval (seconds)",
+        "fr": "Intervalle de lecture (secondes)",
+        "de": "Leseintervall (Sekunden)",
+        "es": "Intervalo de lectura (segundos)"
+      },
+      "description": {
+        "en": "How often Gladys reads the Apex: 15 to 300 seconds.",
+        "fr": "La fréquence de lecture de l’Apex : 15 à 300 secondes.",
+        "de": "Wie oft Gladys den Apex liest: 15 bis 300 Sekunden.",
+        "es": "Cada cuánto lee Gladys el Apex: de 15 a 300 segundos."
+      }
+    },
+    {
+      "key": "temperature_unit",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Temperature unit",
+        "fr": "Unité de température",
+        "de": "Temperatureinheit",
+        "es": "Unidad de temperatura"
+      },
+      "description": {
+        "en": "Automatic: the unit set on the Apex (read with the password, else guessed from the values).",
+        "fr": "Automatique : l’unité réglée sur l’Apex (lue avec le mot de passe, sinon devinée d’après les valeurs).",
+        "de": "Automatisch: die am Apex eingestellte Einheit (mit Passwort gelesen, sonst aus den Werten abgeleitet).",
+        "es": "Automática: la unidad configurada en el Apex (leída con la contraseña, si no deducida de los valores)."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automática"
+          }
+        },
+        {
+          "value": "celsius",
+          "label": {
+            "en": "Celsius",
+            "fr": "Celsius",
+            "de": "Celsius",
+            "es": "Celsius"
+          }
+        },
+        {
+          "value": "fahrenheit",
+          "label": {
+            "en": "Fahrenheit",
+            "fr": "Fahrenheit",
+            "de": "Fahrenheit",
+            "es": "Fahrenheit"
+          }
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and their options. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et de leurs options. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und ihrer Optionen. Automatisch: die Sprache deines Dashboards.",
+        "es": "Nombres de las funciones y de sus opciones. Automático: el idioma de su panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Reads the Apex, tries the login and shows what Gladys can do.",
+        "fr": "Lit l’Apex, essaie la connexion et montre ce que Gladys peut faire.",
+        "de": "Liest den Apex, prüft die Anmeldung und zeigt, was Gladys tun kann.",
+        "es": "Lee el Apex, prueba el inicio de sesión y muestra lo que Gladys puede hacer."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "aquarium",
+      "icon": "droplet",
+      "label": {
+        "en": "Aquarium",
+        "fr": "Aquarium",
+        "de": "Aquarium",
+        "es": "Acuario"
+      },
+      "description": {
+        "en": "Probe readings, feeding, alarms of the Apex, and a feed button.",
+        "fr": "Mesures des sondes, nourrissage, alarmes de l’Apex et un bouton de nourrissage.",
+        "de": "Sondenwerte, Fütterung, Alarme des Apex und eine Fütterungstaste.",
+        "es": "Medidas de las sondas, alimentación, alarmas del Apex y un botón de alimentación."
+      },
+      "settings": [
+        {
+          "key": "feed_cycle",
+          "type": "select",
+          "default": "A",
+          "required": false,
+          "label": {
+            "en": "Feed cycle of the button",
+            "fr": "Cycle de nourrissage du bouton",
+            "de": "Fütterung der Taste",
+            "es": "Ciclo de alimentación del botón"
+          },
+          "description": {
+            "en": "Shown when commands are allowed.",
+            "fr": "Affiché si les commandes sont autorisées.",
+            "de": "Sichtbar, wenn Befehle erlaubt sind.",
+            "es": "Visible si las órdenes están permitidas."
+          },
+          "options": [
+            {
+              "value": "A",
+              "label": {
+                "en": "Feed A",
+                "fr": "Feed A",
+                "de": "Feed A",
+                "es": "Feed A"
+              }
+            },
+            {
+              "value": "B",
+              "label": {
+                "en": "Feed B",
+                "fr": "Feed B",
+                "de": "Feed B",
+                "es": "Feed B"
+              }
+            },
+            {
+              "value": "C",
+              "label": {
+                "en": "Feed C",
+                "fr": "Feed C",
+                "de": "Feed C",
+                "es": "Feed C"
+              }
+            },
+            {
+              "value": "D",
+              "label": {
+                "en": "Feed D",
+                "fr": "Feed D",
+                "de": "Feed D",
+                "es": "Feed D"
+              }
+            }
+          ]
+        }
+      ],
+      "action_timeout_seconds": 30
+    },
+    {
+      "key": "outputs",
+      "icon": "power",
+      "label": {
+        "en": "Apex outputs",
+        "fr": "Sorties de l’Apex",
+        "de": "Apex-Ausgänge",
+        "es": "Salidas del Apex"
+      },
+      "description": {
+        "en": "Outlets, pumps and lights: on or off, auto or forced by hand.",
+        "fr": "Prises, pompes et éclairages : allumés ou éteints, auto ou forcés à la main.",
+        "de": "Steckdosen, Pumpen und Licht: an oder aus, Auto oder von Hand erzwungen.",
+        "es": "Tomas, bombas y luces: encendidas o apagadas, auto o forzadas a mano."
+      },
+      "settings": [
+        {
+          "key": "filter",
+          "type": "select",
+          "default": "all",
+          "required": false,
+          "label": {
+            "en": "Outputs shown",
+            "fr": "Sorties affichées",
+            "de": "Angezeigte Ausgänge",
+            "es": "Salidas mostradas"
+          },
+          "options": [
+            {
+              "value": "all",
+              "label": {
+                "en": "All",
+                "fr": "Toutes",
+                "de": "Alle",
+                "es": "Todas"
+              }
+            },
+            {
+              "value": "manual",
+              "label": {
+                "en": "Forced by hand",
+                "fr": "Forcées à la main",
+                "de": "Von Hand erzwungen",
+                "es": "Forzadas a mano"
+              }
+            },
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumées",
+                "de": "An",
+                "es": "Encendidas"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "feed_changed",
+      "label": {
+        "en": "Apex: feed cycle started or ended",
+        "fr": "Apex : cycle de nourrissage lancé ou terminé",
+        "de": "Apex: Fütterung gestartet oder beendet",
+        "es": "Apex: ciclo de alimentación iniciado o terminado"
+      },
+      "description": {
+        "en": "A feed cycle (A to D) starts or ends, from the Apex display, its app or its programs. Not for a cycle Gladys started.",
+        "fr": "Un cycle de nourrissage (A à D) commence ou se termine, depuis l’écran de l’Apex, son appli ou ses programmes. Pas pour un cycle lancé par Gladys.",
+        "de": "Eine Fütterung (A bis D) beginnt oder endet, über das Display des Apex, seine App oder seine Programme. Nicht für eine von Gladys gestartete.",
+        "es": "Un ciclo de alimentación (A a D) empieza o termina, desde la pantalla del Apex, su app o sus programas. No para un ciclo iniciado por Gladys."
+      },
+      "fields": [
+        {
+          "key": "event",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "started",
+              "label": {
+                "en": "Started",
+                "fr": "Lancé",
+                "de": "Gestartet",
+                "es": "Iniciado"
+              }
+            },
+            {
+              "value": "ended",
+              "label": {
+                "en": "Ended",
+                "fr": "Terminé",
+                "de": "Beendet",
+                "es": "Terminado"
+              }
+            }
+          ]
+        },
+        {
+          "key": "cycle",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Feed cycle",
+            "fr": "Cycle de nourrissage",
+            "de": "Fütterung",
+            "es": "Ciclo de alimentación"
+          },
+          "description": {
+            "en": "Leave empty for any cycle.",
+            "fr": "Laissez vide pour tout cycle.",
+            "de": "Leer lassen für jede Fütterung.",
+            "es": "Déjelo vacío para cualquier ciclo."
+          },
+          "options": [
+            {
+              "value": "A",
+              "label": {
+                "en": "Feed A",
+                "fr": "Feed A",
+                "de": "Feed A",
+                "es": "Feed A"
+              }
+            },
+            {
+              "value": "B",
+              "label": {
+                "en": "Feed B",
+                "fr": "Feed B",
+                "de": "Feed B",
+                "es": "Feed B"
+              }
+            },
+            {
+              "value": "C",
+              "label": {
+                "en": "Feed C",
+                "fr": "Feed C",
+                "de": "Feed C",
+                "es": "Feed C"
+              }
+            },
+            {
+              "value": "D",
+              "label": {
+                "en": "Feed D",
+                "fr": "Feed D",
+                "de": "Feed D",
+                "es": "Feed D"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "event",
+          "type": "string",
+          "label": {
+            "en": "Event (started / ended)",
+            "fr": "Événement (started / ended)",
+            "de": "Ereignis (started / ended)",
+            "es": "Evento (started / ended)"
+          }
+        },
+        {
+          "key": "cycle",
+          "type": "string",
+          "label": {
+            "en": "Feed cycle (A to D)",
+            "fr": "Cycle (A à D)",
+            "de": "Fütterung (A bis D)",
+            "es": "Ciclo (A a D)"
+          }
+        },
+        {
+          "key": "apex",
+          "type": "string",
+          "label": {
+            "en": "Apex name",
+            "fr": "Nom de l’Apex",
+            "de": "Name des Apex",
+            "es": "Nombre del Apex"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_changed",
+      "label": {
+        "en": "Apex: alarm raised or cleared",
+        "fr": "Apex : alarme levée ou terminée",
+        "de": "Apex: Alarm ausgelöst oder beendet",
+        "es": "Apex: alarma activada o terminada"
+      },
+      "description": {
+        "en": "An alert output of the Apex (SndAlm, SndWrn, EmailAlm…) turns on or off: its programs raised an alarm.",
+        "fr": "Une sortie d’alerte de l’Apex (SndAlm, SndWrn, EmailAlm…) s’allume ou s’éteint : ses programmes ont levé une alarme.",
+        "de": "Ein Alarmausgang des Apex (SndAlm, SndWrn, EmailAlm…) geht an oder aus: Seine Programme haben einen Alarm ausgelöst.",
+        "es": "Una salida de alerta del Apex (SndAlm, SndWrn, EmailAlm…) se enciende o se apaga: sus programas activaron una alarma."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Alarm",
+            "fr": "Alarme",
+            "de": "Alarm",
+            "es": "Alarma"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "Raised",
+                "fr": "Levée",
+                "de": "Ausgelöst",
+                "es": "Activada"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Cleared",
+                "fr": "Terminée",
+                "de": "Beendet",
+                "es": "Terminada"
+              }
+            }
+          ]
+        },
+        {
+          "key": "output",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Alert output",
+            "fr": "Sortie d’alerte",
+            "de": "Alarmausgang",
+            "es": "Salida de alerta"
+          },
+          "description": {
+            "en": "Its name on the Apex. Empty: any.",
+            "fr": "Son nom sur l’Apex. Vide : toutes.",
+            "de": "Sein Name auf dem Apex. Leer: alle.",
+            "es": "Su nombre en el Apex. Vacío: todas."
+          },
+          "placeholder": {
+            "en": "SndAlm_I6",
+            "fr": "SndAlm_I6",
+            "de": "SndAlm_I6",
+            "es": "SndAlm_I6"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Alarm (on / off)",
+            "fr": "Alarme (on / off)",
+            "de": "Alarm (on / off)",
+            "es": "Alarma (on / off)"
+          }
+        },
+        {
+          "key": "output",
+          "type": "string",
+          "label": {
+            "en": "Alert output",
+            "fr": "Sortie d’alerte",
+            "de": "Alarmausgang",
+            "es": "Salida de alerta"
+          }
+        },
+        {
+          "key": "apex",
+          "type": "string",
+          "label": {
+            "en": "Apex name",
+            "fr": "Nom de l’Apex",
+            "de": "Name des Apex",
+            "es": "Nombre del Apex"
+          }
+        }
+      ]
+    },
+    {
+      "key": "power_restored",
+      "label": {
+        "en": "Apex: power back after a failure",
+        "fr": "Apex : retour du courant après une coupure",
+        "de": "Apex: Strom nach einem Ausfall zurück",
+        "es": "Apex: vuelta de la corriente tras un corte"
+      },
+      "description": {
+        "en": "The Apex reports a new power failure, once the power is back: when it failed, when it came back, how long.",
+        "fr": "L’Apex signale une nouvelle coupure de courant, une fois le courant revenu : début, retour et durée.",
+        "de": "Der Apex meldet einen neuen Stromausfall, sobald der Strom zurück ist: Beginn, Rückkehr und Dauer.",
+        "es": "El Apex informa de un nuevo corte de corriente, una vez vuelta la corriente: inicio, vuelta y duración."
+      },
+      "fields": [],
+      "variables": [
+        {
+          "key": "failed_at",
+          "type": "string",
+          "label": {
+            "en": "Failure (ISO time)",
+            "fr": "Coupure (heure ISO)",
+            "de": "Ausfall (ISO-Zeit)",
+            "es": "Corte (hora ISO)"
+          }
+        },
+        {
+          "key": "restored_at",
+          "type": "string",
+          "label": {
+            "en": "Return (ISO time)",
+            "fr": "Retour (heure ISO)",
+            "de": "Rückkehr (ISO-Zeit)",
+            "es": "Vuelta (hora ISO)"
+          }
+        },
+        {
+          "key": "outage_minutes",
+          "type": "number",
+          "label": {
+            "en": "Outage (minutes)",
+            "fr": "Coupure (minutes)",
+            "de": "Ausfall (Minuten)",
+            "es": "Corte (minutos)"
+          }
+        },
+        {
+          "key": "apex",
+          "type": "string",
+          "label": {
+            "en": "Apex name",
+            "fr": "Nom de l’Apex",
+            "de": "Name des Apex",
+            "es": "Nombre del Apex"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Apex: connection lost or back",
+        "fr": "Apex : connexion perdue ou rétablie",
+        "de": "Apex: Verbindung verloren oder zurück",
+        "es": "Apex: conexión perdida o recuperada"
+      },
+      "description": {
+        "en": "The Apex stops answering for 90 seconds at least (three readings), or answers again.",
+        "fr": "L’Apex ne répond plus depuis au moins 90 secondes (trois lectures), ou répond de nouveau.",
+        "de": "Der Apex antwortet mindestens 90 Sekunden lang nicht (drei Lesungen) oder antwortet wieder.",
+        "es": "El Apex deja de responder durante al menos 90 segundos (tres lecturas), o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdue",
+                "de": "Verloren",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Rétablie",
+                "de": "Zurück",
+                "es": "Recuperada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection (lost / back)",
+            "fr": "Connexion (lost / back)",
+            "de": "Verbindung (lost / back)",
+            "es": "Conexión (lost / back)"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        },
+        {
+          "key": "apex",
+          "type": "string",
+          "label": {
+            "en": "Apex name",
+            "fr": "Nom de l’Apex",
+            "de": "Name des Apex",
+            "es": "Nombre del Apex"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "start_feed",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Apex: start a feed cycle",
+        "fr": "Apex : lancer un cycle de nourrissage",
+        "de": "Apex: Fütterung starten",
+        "es": "Apex: iniciar un ciclo de alimentación"
+      },
+      "description": {
+        "en": "Starts feed A to D, as its button on the Apex display (commands must be allowed).",
+        "fr": "Lance le nourrissage A à D, comme son bouton sur l’écran de l’Apex (commandes autorisées).",
+        "de": "Startet die Fütterung A bis D wie ihre Taste am Apex-Display (Befehle müssen erlaubt sein).",
+        "es": "Inicia la alimentación A a D, como su botón en la pantalla del Apex (órdenes permitidas)."
+      },
+      "fields": [
+        {
+          "key": "cycle",
+          "type": "select",
+          "required": true,
+          "default": "A",
+          "label": {
+            "en": "Feed cycle",
+            "fr": "Cycle de nourrissage",
+            "de": "Fütterung",
+            "es": "Ciclo de alimentación"
+          },
+          "options": [
+            {
+              "value": "A",
+              "label": {
+                "en": "Feed A",
+                "fr": "Feed A",
+                "de": "Feed A",
+                "es": "Feed A"
+              }
+            },
+            {
+              "value": "B",
+              "label": {
+                "en": "Feed B",
+                "fr": "Feed B",
+                "de": "Feed B",
+                "es": "Feed B"
+              }
+            },
+            {
+              "value": "C",
+              "label": {
+                "en": "Feed C",
+                "fr": "Feed C",
+                "de": "Feed C",
+                "es": "Feed C"
+              }
+            },
+            {
+              "value": "D",
+              "label": {
+                "en": "Feed D",
+                "fr": "Feed D",
+                "de": "Feed D",
+                "es": "Feed D"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cancel_feed",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Apex: cancel the feed cycle",
+        "fr": "Apex : arrêter le nourrissage",
+        "de": "Apex: Fütterung beenden",
+        "es": "Apex: cancelar la alimentación"
+      },
+      "description": {
+        "en": "Ends the running feed cycle: the outputs go back to their programs.",
+        "fr": "Termine le nourrissage en cours : les sorties reprennent leur programme.",
+        "de": "Beendet die laufende Fütterung: Die Ausgänge folgen wieder ihrem Programm.",
+        "es": "Termina la alimentación en curso: las salidas vuelven a su programa."
+      },
+      "fields": []
+    },
+    {
+      "key": "set_output_mode",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Apex: set the mode of an output",
+        "fr": "Apex : régler le mode d’une sortie",
+        "de": "Apex: Modus eines Ausgangs setzen",
+        "es": "Apex: ajustar el modo de una salida"
+      },
+      "description": {
+        "en": "Auto (its program), or forced on or off by hand until set back to Auto.",
+        "fr": "Auto (son programme), ou forcée allumée ou éteinte jusqu’au retour en Auto.",
+        "de": "Auto (sein Programm) oder von Hand an oder aus erzwungen, bis er wieder auf Auto steht.",
+        "es": "Auto (su programa), o forzada encendida o apagada hasta volver a Auto."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Output",
+            "fr": "Sortie",
+            "de": "Ausgang",
+            "es": "Salida"
+          },
+          "description": {
+            "en": "An output created in Gladys.",
+            "fr": "Une sortie créée dans Gladys.",
+            "de": "Ein in Gladys angelegter Ausgang.",
+            "es": "Una salida creada en Gladys."
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": true,
+          "default": "auto",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "en": "Auto (program)",
+                "fr": "Auto (programme)",
+                "de": "Auto (Programm)",
+                "es": "Auto (programa)"
+              }
+            },
+            {
+              "value": "on",
+              "label": {
+                "en": "Forced on",
+                "fr": "Forcée allumée",
+                "de": "Erzwungen an",
+                "es": "Forzada encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Forced off",
+                "fr": "Forcée éteinte",
+                "de": "Erzwungen aus",
+                "es": "Forzada apagada"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
