@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-06
 
 ### Added
 
@@ -17,3 +17,5 @@ each release from the Conventional Commits: do not edit it by hand.
 - Scene actions: start a feed cycle, cancel it, set the mode of an output.
 - Dashboard widgets: the aquarium (probe tiles, feeding, alarms, a feed button) and the outputs of the Apex (all, forced by hand, or on).
 - English, French, German and Spanish everywhere: settings, devices, widgets, scenes and documentation.
+
+[0.1.0]: https://github.com/William-De71/gladys-neptune-apex/releases/tag/v0.1.0
